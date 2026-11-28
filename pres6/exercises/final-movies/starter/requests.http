@@ -1,0 +1,38 @@
+### Final Exercise - Movies Catalog API
+### In WebStorm: click the green arrow next to each request to run it.
+
+### All the movies
+GET http://localhost:3000/api/movies
+
+### Smart filtering - rating 8 and above
+GET http://localhost:3000/api/movies?minRating=8
+
+### Bonus - genre + rating
+GET http://localhost:3000/api/movies?genre=sci-fi&minRating=8.7
+
+### One movie
+GET http://localhost:3000/api/movies/5
+
+### A movie that does not exist - expect 404
+GET http://localhost:3000/api/movies/123
+
+### A route that does not exist - expect 404
+GET http://localhost:3000/api/nothing-here
+
+### Challenge - add a new movie (expect 201)
+POST http://localhost:3000/api/movies
+Content-Type: application/json
+
+{
+  "title": "Spirited Away",
+  "genre": "Animation",
+  "rating": 8.6
+}
+
+### Challenge - invalid body (expect 400)
+POST http://localhost:3000/api/movies
+Content-Type: application/json
+
+{
+  "title": "No Rating Movie"
+}

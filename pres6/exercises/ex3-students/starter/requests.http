@@ -1,0 +1,14 @@
+### Exercise 3 - Students API
+### In WebStorm: click the green arrow next to each request to run it.
+
+### All the students
+GET http://localhost:3000/api/students
+
+### Filter by major (query parameter)
+GET http://localhost:3000/api/students?major=cs
+
+### One student (route parameter)
+GET http://localhost:3000/api/students/3
+
+### A student that does not exist - expect 404
+GET http://localhost:3000/api/students/123

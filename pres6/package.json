@@ -1,0 +1,27 @@
+{
+  "name": "pres6",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "demo1": "node demos/demo1-node-basics/hello.js",
+    "demo1:fs": "node demos/demo1-node-basics/read-file.js",
+    "demo2": "node --watch demos/demo2-http-core/server.js",
+    "demo3": "node --watch demos/demo3-express-basic/server.js",
+    "demo4": "node --watch demos/demo4-middleware/server.js",
+    "demo5": "node --watch demos/demo5-params-query/server.js",
+    "ex2": "node --watch exercises/ex2-ping/starter/server.js",
+    "ex2:solution": "node --watch exercises/ex2-ping/solution/server.js",
+    "ex3": "node --watch exercises/ex3-students/starter/server.js",
+    "ex3:solution": "node --watch exercises/ex3-students/solution/server.js",
+    "final": "node --watch exercises/final-movies/starter/server.js",
+    "final:solution": "node --watch exercises/final-movies/solution/server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
