@@ -1,0 +1,5 @@
+{
+  "course": "Web Platform Development",
+  "session": 6,
+  "topics": ["Node.js", "Express", "Routing", "Middleware"]
+}
