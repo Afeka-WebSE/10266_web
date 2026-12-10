@@ -1,0 +1,38 @@
+### Exercise 3 - Movies API test collection (STARTER)
+### Run the server first: npm run ex2
+### WebStorm: click the green arrow next to a request.
+### You may use Postman or Thunder Client instead - see README.md.
+
+@baseUrl = http://localhost:3000
+
+### Example 1 - 200: all the movies
+GET {{baseUrl}}/api/movies
+
+### Example 2 - 201: create a movie
+POST {{baseUrl}}/api/movies
+Content-Type: application/json
+
+{
+  "title": "Spirited Away",
+  "genre": "Animation",
+  "rating": 8.6
+}
+
+### TODO 1: 404 - GET a movie that does not exist
+
+### TODO 2: 400 - POST without a rating
+
+### TODO 3: 400 - POST with broken JSON (an extra comma before the closing brace)
+
+### TODO 4: 200 - PUT movie 6 with ALL the fields
+
+### TODO 5: 400 - PUT movie 6 with a missing field
+
+### TODO 6: 200 - PATCH only the rating of movie 7
+
+### TODO 7: 204 - DELETE movie 7
+
+### TODO 8: 404 - DELETE movie 7 again
+
+### Run everything top to bottom and check that every status code
+### matches the table on the slide "What do we test?".
