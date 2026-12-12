@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>מדריך עבודה מעשי: הקמת מסד נתונים בדוקר וחיבור מ-WebStorm</title>
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --border-light: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-light: #eff6ff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --check-bg: #f0fdfa;
+      --check-border: #0d9488;
+      --check-text: #115e59;
+      --cmd-bg: #f1f5f9;
+      --cmd-border: #cbd5e1;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 2rem 1rem;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.65;
+    }
+
+    .container {
+      max-width: 840px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-top: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 1.75rem 2rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    header h1 {
+      margin: 0 0 0.4rem 0;
+      font-size: 1.65rem;
+      color: var(--text-main);
+    }
+
+    header p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 1.02rem;
+    }
+
+    .intro-note {
+      background: var(--primary-light);
+      border-right: 4px solid var(--primary);
+      padding: 0.9rem 1.2rem;
+      border-radius: 6px;
+      margin-bottom: 1.75rem;
+      font-size: 0.98rem;
+    }
+
+    .step-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 1.4rem;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+    }
+
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .step-badge {
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .step-header h2 {
+      margin: 0;
+      font-size: 1.22rem;
+      color: var(--text-main);
+    }
+
+    p {
+      margin: 0.5rem 0 0.85rem 0;
+    }
+
+    ul {
+      margin: 0.5rem 0 1rem 0;
+      padding-right: 1.35rem;
+    }
+
+    li {
+      margin-bottom: 0.45rem;
+    }
+
+    /* Command Box: strictly LTR, light background, copy button */
+    .cmd-wrapper {
+      direction: ltr;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      background-color: var(--cmd-bg);
+      border: 1px solid var(--cmd-border);
+      border-left: 4px solid var(--primary);
+      border-radius: 6px;
+      padding: 0.65rem 0.9rem;
+      margin: 0.6rem 0 1rem 0;
+    }
+
+    .cmd-wrapper code {
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 0.92rem;
+      color: #0f172a;
+      white-space: pre-wrap;
+      word-break: break-all;
+      flex: 1;
+    }
+
+    .copy-btn {
+      direction: rtl;
+      background-color: #ffffff;
+      color: #1e293b;
+      border: 1px solid #cbd5e1;
+      border-radius: 5px;
+      padding: 0.32rem 0.7rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .copy-btn:hover {
+      background-color: #e2e8f0;
+      border-color: #94a3b8;
+    }
+
+    .copy-btn.copied {
+      background-color: #dcfce7;
+      border-color: #22c55e;
+      color: #166534;
+    }
+
+    /* Verification Box */
+    .check-box {
+      background-color: var(--check-bg);
+      border: 1px solid #99f6e4;
+      border-right: 4px solid var(--check-border);
+      border-radius: 6px;
+      padding: 0.85rem 1.1rem;
+      margin-top: 0.9rem;
+    }
+
+    .check-title {
+      font-weight: 700;
+      color: var(--check-text);
+      margin-bottom: 0.35rem;
+      display: block;
+    }
+
+    .check-box ul {
+      margin: 0.25rem 0 0 0;
+      padding-right: 1.25rem;
+    }
+
+    .check-box li {
+      margin-bottom: 0.3rem;
+      font-size: 0.95rem;
+    }
+
+    .ltr-inline {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-family: "SFMono-Regular", Consolas, Menlo, monospace;
+      background: #e2e8f0;
+      padding: 0.05rem 0.38rem;
+      border-radius: 4px;
+      font-size: 0.9em;
+    }
+
+    /* Connection Parameters Table */
+    table.params-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.75rem 0 1rem 0;
+      font-size: 0.95rem;
+    }
+
+    table.params-table th,
+    table.params-table td {
+      border: 1px solid var(--border-light);
+      padding: 0.55rem 0.85rem;
+    }
+
+    table.params-table th {
+      background-color: #f1f5f9;
+      text-align: right;
+      font-weight: 700;
+    }
+
+    table.params-table td.val-cell {
+      direction: ltr;
+      text-align: left;
+      font-family: "SFMono-Regular", Consolas, Menlo, monospace;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .step-card, header {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+      .copy-btn {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>מדריך עבודה מעשי: הקמת מסד נתונים בדוקר וחיבור מסביבת הפיתוח</h1>
+      <p>הנחיות צעד אחר צעד כולל בדיקות תקינות בכל שלב</p>
+    </header>
+
+    <div class="intro-note">
+      מדריך זה מרכז את כל השלבים להקמת שרת מסד נתונים בתוך מכולה, טעינת מבנה הטבלאות הראשוני והתחברות ישירה מתוך סביבת הפיתוח. יש לבצע את השלבים לפי הסדר ולא לדלג על בדיקות התקינות.
+    </div>
+
+    <!-- Step 1 -->
+    <section class="step-card">
+      <div class="step-header">
+        <span class="step-badge">שלב 1</span>
+        <h2>בדיקת מוכנות של תוכנת דוקר</h2>
+      </div>
+      <p>לפני שמריצים פקודות ליצירת מסד הנתונים, יש לוודא שתוכנת דוקר פתוחה ופעילה במחשב. הריצו בטרמינל את הפקודה הבאה:</p>
+      <div class="cmd-wrapper">
+        <code>docker info</code>
+        <button class="copy-btn" type="button" onclick="copyCmd(this)">העתק</button>
+      </div>
+      <div class="check-box">
+        <span class="check-title">בדיקת תקינות:</span>
+        <ul>
+          <li><strong>תקין:</strong> הפקודה מחזירה פרטים טכניים על השרת (כגון גרסה ומספר מכולות).</li>
+          <li><strong>שגיאה:</strong> אם מתקבלת הודעה על חוסר חיבור לשרת, פתחו את תוכנת דוקר, המתינו לסיום הטעינה והריצו שוב את הפקודה.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Step 2 -->
+    <section class="step-card">
+      <div class="step-header">
+        <span class="step-badge">שלב 2</span>
+        <h2>הקמת מכולת מסד הנתונים והגדרת פורט</h2>
+      </div>
+      <p>כעת נוריד את תמונת מסד הנתונים ונפעיל מכולה חדשה. ברירת המחדל היא חיבור לפורט הרגיל במחשב (3306):</p>
+      <div class="cmd-wrapper">
+        <code>docker run --name course-mysql -e MYSQL_ROOT_PASSWORD=secret -p 3306:3306 -d mysql:8.4</code>
+        <button class="copy-btn" type="button" onclick="copyCmd(this)">העתק</button>
+      </div>
+
+      <p><strong>במקרה שפורט 3306 כבר תפוס:</strong> אם מתקבלת שגיאה שהפורט כבר בשימוש על ידי שרת קיים במחשב, מחקו את המכולה שנכשלה והריצו אותה מחדש על פורט חלופי במחשב (3307):</p>
+      <div class="cmd-wrapper">
+        <code>docker rm course-mysql</code>
+        <button class="copy-btn" type="button" onclick="copyCmd(this)">העתק</button>
+      </div>
+      <div class="cmd-wrapper">
+        <code>docker run --name course-mysql -e MYSQL_ROOT_PASSWORD=secret -p 3307:3306 -d mysql:8.4</code>
+        <button class="copy-btn" type="button" onclick="copyCmd(this)">העתק</button>
+      </div>
+
+      <div class="check-box">
+        <span class="check-title">בדיקת תקינות:</span>
+        <ul>
+          <li>הפקודה מחזירה מחרוזת מזהה ארוכה של המכולה ללא הודעות שגיאה.</li>
+          <li>ניתן לוודא שהמכולה פעילה באמצעות הרצת הפקודה הבאה (בעמודת הסטטוס יופיע <span class="ltr-inline">Up</span>):</li>
+        </ul>
+        <div class="cmd-wrapper" style="margin-bottom: 0.2rem;">
+          <code>docker ps</code>
+          <button class="copy-btn" type="button" onclick="copyCmd(this)">העתק</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 3 -->
+    <section class="step-card">
+      <div class="step-header">
+        <span class="step-badge">שלב 3</span>
+        <h2>וידוא עליית השרת ומוכנות לחיבורים</h2>
+      </div>
+      <p>בהפעלה הראשונה שרת מסד הנתונים מבצע אתחול פנימי שנמשך כחצי דקה. לפני שמנסים להתחבר אליו, יש לוודא שתהליך האתחול הסתיים באמצעות צפייה ביומן הרישום:</p>
+      <div class="cmd-wrapper">
+        <code>docker logs course-mysql</code>
+        <button class="copy-btn" type="button" onclick="copyCmd(this)">העתק</button>
+      </div>
+      <div class="check-box">
+        <span class="check-title">בדיקת תקינות:</span>
+        <ul>
+          <li>בחלק התחתון של הפלט צריכה להופיע השורה המעידה שהשרת מוכן לקבל חיבורים: <span class="ltr-inline">ready for connections ... port: 3306</span></li>
+          <li>אם השורה טרם הופיעה, המתינו מספר שניות והריצו את הפקודה שוב.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Step 4 -->
+    <section class="step-card">
+      <div class="step-header">
+        <span class="step-badge">שלב 4</span>
+        <h2>בדיקת התחברות לשרת דרך שורת הפקודה</h2>
+      </div>
+      <p>נבדוק כעת שניתן להתחבר לשרת שבתוך המכולה באמצעות שם המשתמש והסיסמה שהוגדרו. אם השתמשתם בפורט הרגיל בשלב 2, החליפו בפקודה את המספר 3307 במספר 3306:</p>
+      <div class="cmd-wrapper">
+        <code>mysql -h 127.0.0.1 -P 3307 -u root -p</code>
+        <button class="copy-btn" type="button" onclick="copyCmd(this)">העתק</button>
+      </div>
+      <div class="check-box">
+        <span class="check-title">בדיקת תקינות:</span>
+        <ul>
+          <li>לאחר הזנת הסיסמה <span class="ltr-inline">secret</span> ייפתח ממשק הפקודות של מסד הנתונים ויציג את הסמן <span class="ltr-inline">mysql&gt;</span>.</li>
+          <li>לסיום הבדיקה וחזרה לטרמינל הרגיל, הקלידו <span class="ltr-inline">exit;</span> ולחצו אנטר.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Step 5 -->
+    <section class="step-card">
+      <div class="step-header">
+        <span class="step-badge">שלב 5</span>
+        <h2>יצירת מסד הנתונים והטבלאות מקובץ הסכמה</h2>
+      </div>
+      <p>נווטו בטרמינל אל תיקיית הפרויקט הראשית והריצו את קובץ האתחול כדי ליצור את מסד הנתונים והטבלאות:</p>
+      <div class="cmd-wrapper">
+        <code>mysql -h 127.0.0.1 -P 3307 -u root -p &lt; database/schema.sql</code>
+        <button class="copy-btn" type="button" onclick="copyCmd(this)">העתק</button>
+      </div>
+      <p>לאחר טעינת הקובץ, הריצו את פקודת האימות הבאה:</p>
+      <div class="cmd-wrapper">
+        <code>mysql -h 127.0.0.1 -P 3307 -u root -p -e "SHOW DATABASES; SHOW TABLES FROM web_course;"</code>
+        <button class="copy-btn" type="button" onclick="copyCmd(this)">העתק</button>
+      </div>
+      <div class="check-box">
+        <span class="check-title">בדיקת תקינות:</span>
+        <ul>
+          <li>בפלט יופיע מסד הנתונים <span class="ltr-inline">web_course</span> ותחתיו רשימת הטבלאות שנוצרו (<span class="ltr-inline">employees</span>, <span class="ltr-inline">movies</span>, <span class="ltr-inline">reviews</span>).</li>
+          <li>קובץ האתחול מוחק ויוצר מחדש את מסד הנתונים בכל הרצה, ולכן הוא משמש גם לאיפוס הנתונים בעת הצורך.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Step 6 -->
+    <section class="step-card">
+      <div class="step-header">
+        <span class="step-badge">שלב 6</span>
+        <h2>הגדרת החיבור בתוך סביבת העבודה</h2>
+      </div>
+      <p>כדי להריץ שאילתות ולצפות בטבלאות ישירות מתוך סביבת הפיתוח, בצעו את הפעולות הבאות:</p>
+      <ul>
+        <li><strong>פתיחת חלונית מסדי הנתונים:</strong> פתחו את חלונית מסדי הנתונים בסרגל הצדדי הימני, לחצו על כפתור ההוספה (<span class="ltr-inline">+</span>) ובחרו בהוספת מקור נתונים חדש מסוג מסד הנתונים שלנו.</li>
+        <li><strong>הזנת פרטי החיבור:</strong> מלאו בחלון שנפתח את הערכים הבאים (התאימו את מספר הפורט לבחירתכם בשלב 2):</li>
+      </ul>
+
+      <table class="params-table">
+        <thead>
+          <tr>
+            <th>שדה הגדרה</th>
+            <th style="text-align: left; direction: ltr;">Value</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>כתובת השרת</td>
+            <td class="val-cell">Host: localhost</td>
+          </tr>
+          <tr>
+            <td>מספר פורט</td>
+            <td class="val-cell">Port: 3307</td>
+          </tr>
+          <tr>
+            <td>שם משתמש</td>
+            <td class="val-cell">User: root</td>
+          </tr>
+          <tr>
+            <td>סיסמה</td>
+            <td class="val-cell">Password: secret</td>
+          </tr>
+          <tr>
+            <td>שמירת סיסמה</td>
+            <td class="val-cell">Save: Forever</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <ul>
+        <li><strong>הורדת רכיב התקשורת:</strong> בשורת הגדרת מנהל ההתקן לחצו על קישור ההורדה והמתינו לסיום ההתקנה.</li>
+        <li><strong>בדיקת חיבור ושמירה:</strong> לחצו על כפתור בדיקת החיבור בתחתית החלון. לאחר קבלת אישור הצלחה ירוק, לחצו על כפתור ההחלה ולאחר מכן על כפתור האישור.</li>
+      </ul>
+    </section>
+
+    <!-- Step 7 -->
+    <section class="step-card">
+      <div class="step-header">
+        <span class="step-badge">שלב 7</span>
+        <h2>הרצת קובץ שאילתות מתוך סביבת העבודה</h2>
+      </div>
+      <p>כדי להריץ שאילתות מתוך קובץ תרגיל ישירות בתוך העורך:</p>
+      <ul>
+        <li><strong>פתיחת הקובץ:</strong> פתחו את קובץ השאילתות מתוך תיקיית הפרויקט בעורך.</li>
+        <li><strong>בחירת החיבור ומסד הנתונים:</strong> בפינה הימנית העליונה של סרגל העורך, ודאו שנבחר החיבור המקומי שהגדרתם ובחרו מתוך הרשימה שלידו את מסד הנתונים <span class="ltr-inline">web_course</span>.</li>
+        <li><strong>סריקת מבנה הטבלאות:</strong> אם מופיעה למעלה הודעה צהובה שמבנה הטבלאות טרם נסרק, לחצו בצד ימין שלה על כפתור הסריקה כדי שסביבת העבודה תזהה את הטבלאות והעמודות.</li>
+        <li><strong>הרצת שאילתה:</strong> הציבו את הסמן בתוך שורת השאילתה הרצויה ולחצו על כפתור ההפעלה הירוק בסרגל העליון משמאל.</li>
+      </ul>
+      <div class="check-box">
+        <span class="check-title">בדיקת תקינות:</span>
+        <ul>
+          <li>בחלק התחתון של המסך תיפתח חלונית השירותים ותציג את תוצאות השאילתה בטבלה מסודרת ואת זמן הביצוע שלה.</li>
+          <li>מומלץ להריץ שאילתה אחת בכל פעם, במיוחד בקבצים הכוללים פקודות עדכון או מחיקה של נתונים.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Appendix -->
+    <section class="step-card">
+      <div class="step-header">
+        <span class="step-badge">נספח</span>
+        <h2>פקודות ניהול שימושיות להמשך הקורס</h2>
+      </div>
+      <p>המכולה שיצרתם נשמרת במחשב. בימים הבאים אין צורך להקים אותה מחדש, אלא להשתמש בפקודות הניהול הבאות לפי הצורך:</p>
+
+      <p><strong>עצירת שרת מסד הנתונים בסיום העבודה:</strong></p>
+      <div class="cmd-wrapper">
+        <code>docker stop course-mysql</code>
+        <button class="copy-btn" type="button" onclick="copyCmd(this)">העתק</button>
+      </div>
+
+      <p><strong>הפעלה מחדש של השרת הקיים בשיעור הבא:</strong></p>
+      <div class="cmd-wrapper">
+        <code>docker start course-mysql</code>
+        <button class="copy-btn" type="button" onclick="copyCmd(this)">העתק</button>
+      </div>
+
+      <p><strong>מחיקת המכולה לחלוטין (במקרה של צורך בהקמה נקייה):</strong></p>
+      <div class="cmd-wrapper">
+        <code>docker rm -f course-mysql</code>
+        <button class="copy-btn" type="button" onclick="copyCmd(this)">העתק</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    function copyCmd(button) {
+      const codeEl = button.parentElement.querySelector('code');
+      const text = codeEl.innerText.trim();
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => showCopied(button));
+      } else {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+        showCopied(button);
+      }
+    }
+
+    function showCopied(button) {
+      const originalText = button.innerText;
+      button.innerText = 'הועתק ✓';
+      button.classList.add('copied');
+      setTimeout(() => {
+        button.innerText = originalText;
+        button.classList.remove('copied');
+      }, 1600);
+    }
+  </script>
+</body>
+</html>
