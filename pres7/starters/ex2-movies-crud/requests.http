@@ -1,14 +1,26 @@
-### Exercise 3 - Movies API test collection (STARTER)
+### Exercise 3 - Movies API test collection (SOLUTION)
 ### Run the server first: npm run ex2
-### WebStorm: click the green arrow next to a request.
-### You may use Postman or Thunder Client instead - see README.md.
+### WebStorm: click the green arrow next to a request. Run them top to bottom.
 
 @baseUrl = http://localhost:3000
 
-### Example 1 - 200: all the movies
+### ---------- READ ----------
+
+### 200 - all the movies
 GET {{baseUrl}}/api/movies
 
-### Example 2 - 201: create a movie
+### 200 - filter
+GET {{baseUrl}}/api/movies?minRating=8.8
+
+### 200 - one movie
+GET {{baseUrl}}/api/movies/5
+
+### 404 - a movie that does not exist
+GET {{baseUrl}}/api/movies/999
+
+### ---------- CREATE ----------
+
+### 201 - create a movie
 POST {{baseUrl}}/api/movies
 Content-Type: application/json
 
@@ -18,21 +30,78 @@ Content-Type: application/json
   "rating": 8.6
 }
 
-### TODO 1: 404 - GET a movie that does not exist
+### 400 - rating is missing
+POST {{baseUrl}}/api/movies
+Content-Type: application/json
 
-### TODO 2: 400 - POST without a rating
+{
+  "title": "No Rating",
+  "genre": "Drama"
+}
 
-### TODO 3: 400 - POST with broken JSON (an extra comma before the closing brace)
+### 400 - broken JSON (extra comma) - handled by the error middleware
+POST {{baseUrl}}/api/movies
+Content-Type: application/json
 
-### TODO 4: 200 - PUT movie 6 with ALL the fields
+{
+  "title": "Broken",
+}
 
-### TODO 5: 400 - PUT movie 6 with a missing field
+### ---------- UPDATE ----------
 
-### TODO 6: 200 - PATCH only the rating of movie 7
+### 200 - replace movie 6 (PUT needs ALL the fields)
+PUT {{baseUrl}}/api/movies/6
+Content-Type: application/json
 
-### TODO 7: 204 - DELETE movie 7
+{
+  "title": "Toy Story",
+  "genre": "Animation",
+  "rating": 8.4
+}
 
-### TODO 8: 404 - DELETE movie 7 again
+### 400 - PUT with a missing field
+PUT {{baseUrl}}/api/movies/6
+Content-Type: application/json
 
-### Run everything top to bottom and check that every status code
-### matches the table on the slide "What do we test?".
+{
+  "rating": 9
+}
+
+### 404 - PUT to a movie that does not exist
+PUT {{baseUrl}}/api/movies/999
+Content-Type: application/json
+
+{
+  "title": "Ghost",
+  "genre": "Drama",
+  "rating": 5
+}
+
+### 200 - PATCH only the rating
+PATCH {{baseUrl}}/api/movies/7
+Content-Type: application/json
+
+{
+  "rating": 6.5
+}
+
+### 400 - PATCH with a rating that is not a number
+PATCH {{baseUrl}}/api/movies/7
+Content-Type: application/json
+
+{
+  "rating": "high"
+}
+
+### ---------- DELETE ----------
+
+### 204 - delete movie 7
+DELETE {{baseUrl}}/api/movies/7
+
+### 404 - delete the same movie again
+DELETE {{baseUrl}}/api/movies/7
+
+### ---------- Unknown route ----------
+
+### 404 - a route that does not exist
+GET {{baseUrl}}/api/nothing-here

@@ -1,13 +1,15 @@
 // ex2-movies-crud/routes/movies.js
-// Full CRUD for /api/movies (STARTER)
-// The two GET routes are the solution of the session 6 final exercise.
+// Full CRUD for /api/movies (SOLUTION)
 import { Router } from 'express';
 import { movies } from '../data/movies.js';
 import { validateMovie, validateMoviePatch } from '../validation.js';
 
 const router = Router();
 
-// ---------- READ (ready - from session 6) ----------
+// Helper: find a movie index by the :id route parameter (-1 if not found)
+const findIndexById = (idParam) => movies.findIndex((m) => m.id === Number(idParam));
+
+// ---------- READ (from session 6) ----------
 
 // GET /api/movies  (?minRating=8  ?genre=Sci-Fi)
 router.get('/', (req, res) => {
@@ -38,32 +40,74 @@ router.get('/:id', (req, res) => {
 
 // ---------- CREATE ----------
 
-// TODO 1: POST /api/movies
-//   - Validate req.body with validateMovie(...). Errors -> 400 with { errors }
-//   - Create the movie with id: Date.now() (the SERVER creates the id)
-//   - Add it to the movies array
-//   - Return status 201 with the new movie
+// POST /api/movies -> 201 + the new movie
+router.post('/', (req, res) => {
+    const errors = validateMovie(req.body);
+    if (errors.length > 0) {
+        return res.status(400).json({ errors });
+    }
+
+    const { title, genre, rating } = req.body;
+    // The SERVER creates the id - never the client
+    const newMovie = { id: Date.now(), title: title.trim(), genre: genre.trim(), rating };
+    movies.push(newMovie); // fine here: an in-memory array on the server, not React State
+
+    res.status(201).json(newMovie);
+});
 
 // ---------- UPDATE ----------
 
-// TODO 2: PUT /api/movies/:id - replace the WHOLE movie
-//   - Find the index with findIndex (remember: Number(req.params.id))
-//   - Not found -> 404 { "error": "Movie not found" }   (check 404 BEFORE 400)
-//   - Validate with validateMovie -> 400 with { errors }
-//   - Replace movies[index] - keep the id from the URL, not from the body
-//   - Return 200 with the updated movie
+// PUT /api/movies/:id -> replace the WHOLE movie
+router.put('/:id', (req, res) => {
+    const index = findIndexById(req.params.id);
+    if (index === -1) {
+        return res.status(404).json({ error: 'Movie not found' }); // 404 before 400
+    }
 
-// TODO 3: PATCH /api/movies/:id - update only the fields that were sent
-//   - 404 if not found
-//   - Bonus: validate with validateMoviePatch -> 400
-//   - Update only title / genre / rating if they were sent - never the id
-//   - Return 200 with the updated movie
+    const errors = validateMovie(req.body);
+    if (errors.length > 0) {
+        return res.status(400).json({ errors });
+    }
+
+    const { title, genre, rating } = req.body;
+    // The id comes from the URL, never from the body
+    movies[index] = { id: movies[index].id, title: title.trim(), genre: genre.trim(), rating };
+    res.json(movies[index]);
+});
+
+// PATCH /api/movies/:id -> update only the fields that were sent
+router.patch('/:id', (req, res) => {
+    const index = findIndexById(req.params.id);
+    if (index === -1) {
+        return res.status(404).json({ error: 'Movie not found' });
+    }
+
+    const errors = validateMoviePatch(req.body);
+    if (errors.length > 0) {
+        return res.status(400).json({ errors });
+    }
+
+    // Copy only the allowed fields - the id can never be changed
+    const { title, genre, rating } = req.body;
+    const movie = movies[index];
+    if (title !== undefined) movie.title = title.trim();
+    if (genre !== undefined) movie.genre = genre.trim();
+    if (rating !== undefined) movie.rating = rating;
+
+    res.json(movie);
+});
 
 // ---------- DELETE ----------
 
-// TODO 4: DELETE /api/movies/:id
-//   - 404 if not found
-//   - Remove it with splice(index, 1)
-//   - Return 204 with no body: res.status(204).end()
+// DELETE /api/movies/:id -> 204 No Content
+router.delete('/:id', (req, res) => {
+    const index = findIndexById(req.params.id);
+    if (index === -1) {
+        return res.status(404).json({ error: 'Movie not found' });
+    }
+
+    movies.splice(index, 1);
+    res.status(204).end();
+});
 
 export default router;
