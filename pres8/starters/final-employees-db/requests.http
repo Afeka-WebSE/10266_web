@@ -1,0 +1,26 @@
+### Final Exercise - Employees API on MySQL (STARTER)
+### Run the server first: npm run final
+### Add a request for EVERY case in README.md - success AND errors.
+
+@baseUrl = http://localhost:3000
+
+### 200 - all the employees
+GET {{baseUrl}}/api/employees
+
+### 200 - one employee
+GET {{baseUrl}}/api/employees/101
+
+### 201 - create an employee
+POST {{baseUrl}}/api/employees
+Content-Type: application/json
+
+{
+  "name": "Grace Hopper",
+  "role": "Compiler Engineer",
+  "department": "R&D",
+  "email": "grace@afeka.ac.il"
+}
+
+### TODO: filter by department, search by name, 404, 400 (validation),
+### 400 (duplicate email), 400 (broken JSON), PUT 200 / 400 / 404,
+### DELETE 204 / 404, and an unknown route.

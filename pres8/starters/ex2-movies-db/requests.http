@@ -1,0 +1,108 @@
+### Exercise 2 - Movies API on MySQL - the SAME tests as session 7
+### Run the server first: npm run ex2
+### PUT, PATCH and DELETE change the database. To start again: run database/schema.sql
+### WebStorm: click the green arrow next to a request. Run them top to bottom.
+
+@baseUrl = http://localhost:3000
+
+### ---------- READ ----------
+
+### 200 - all the movies
+GET {{baseUrl}}/api/movies
+
+### 200 - filter
+GET {{baseUrl}}/api/movies?minRating=8.8
+
+### 200 - one movie
+GET {{baseUrl}}/api/movies/5
+
+### 404 - a movie that does not exist
+GET {{baseUrl}}/api/movies/999
+
+### ---------- CREATE ----------
+
+### 201 - create a movie
+POST {{baseUrl}}/api/movies
+Content-Type: application/json
+
+{
+  "title": "Spirited Away",
+  "genre": "Animation",
+  "rating": 8.6
+}
+
+### 400 - rating is missing
+POST {{baseUrl}}/api/movies
+Content-Type: application/json
+
+{
+  "title": "No Rating",
+  "genre": "Drama"
+}
+
+### 400 - broken JSON (extra comma) - handled by the error middleware
+POST {{baseUrl}}/api/movies
+Content-Type: application/json
+
+{
+  "title": "Broken",
+}
+
+### ---------- UPDATE ----------
+
+### 200 - replace movie 6 (PUT needs ALL the fields)
+PUT {{baseUrl}}/api/movies/6
+Content-Type: application/json
+
+{
+  "title": "Toy Story",
+  "genre": "Animation",
+  "rating": 8.4
+}
+
+### 400 - PUT with a missing field
+PUT {{baseUrl}}/api/movies/6
+Content-Type: application/json
+
+{
+  "rating": 9
+}
+
+### 404 - PUT to a movie that does not exist
+PUT {{baseUrl}}/api/movies/999
+Content-Type: application/json
+
+{
+  "title": "Ghost",
+  "genre": "Drama",
+  "rating": 5
+}
+
+### 200 - PATCH only the rating
+PATCH {{baseUrl}}/api/movies/7
+Content-Type: application/json
+
+{
+  "rating": 6.5
+}
+
+### 400 - PATCH with a rating that is not a number
+PATCH {{baseUrl}}/api/movies/7
+Content-Type: application/json
+
+{
+  "rating": "high"
+}
+
+### ---------- DELETE ----------
+
+### 204 - delete movie 7
+DELETE {{baseUrl}}/api/movies/7
+
+### 404 - delete the same movie again
+DELETE {{baseUrl}}/api/movies/7
+
+### ---------- Unknown route ----------
+
+### 404 - a route that does not exist
+GET {{baseUrl}}/api/nothing-here
