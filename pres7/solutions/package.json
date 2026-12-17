@@ -1,0 +1,19 @@
+{
+  "name": "session07-instructor",
+  "version": "1.0.0",
+  "description": "Course 10266 - Session 7: Building a RESTful API",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "demo1": "node --watch demos/demo1-request-body/server.js",
+    "demo2": "node --watch demos/demo2-error-handling/server.js",
+    "ex2": "node --watch ex2-movies-crud/server.js",
+    "final": "node --watch final-employees-api/server.js"
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
