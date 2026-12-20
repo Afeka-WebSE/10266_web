@@ -1,0 +1,100 @@
+### Final Exercise - Employees API on MySQL - the SAME tests as session 7
+### Run the server first: npm run final
+### POST, PUT and DELETE change the database. To start again: run database/schema.sql
+
+@baseUrl = http://localhost:3000
+
+### 200 - all the employees
+GET {{baseUrl}}/api/employees
+
+### 200 - filter by department
+GET {{baseUrl}}/api/employees?department=R%26D
+
+### 200 - search by name (case-insensitive)
+GET {{baseUrl}}/api/employees?search=SARAH
+
+### 200 - one employee
+GET {{baseUrl}}/api/employees/101
+
+### 404 - an employee that does not exist
+GET {{baseUrl}}/api/employees/999
+
+### 201 - create an employee
+POST {{baseUrl}}/api/employees
+Content-Type: application/json
+
+{
+  "name": "Grace Hopper",
+  "role": "Compiler Engineer",
+  "department": "R&D",
+  "email": "grace@afeka.ac.il"
+}
+
+### 400 - several validation errors at once
+POST {{baseUrl}}/api/employees
+Content-Type: application/json
+
+{
+  "name": "G",
+  "department": "Marketing",
+  "email": "not-an-email"
+}
+
+### 400 - the email is already in use
+POST {{baseUrl}}/api/employees
+Content-Type: application/json
+
+{
+  "name": "Another Sarah",
+  "role": "Analyst",
+  "department": "Cyber",
+  "email": "sarah@afeka.ac.il"
+}
+
+### 400 - broken JSON
+POST {{baseUrl}}/api/employees
+Content-Type: application/json
+
+{ "name": "Broken", }
+
+### 200 - update 103, keeping her own email
+PUT {{baseUrl}}/api/employees/103
+Content-Type: application/json
+
+{
+  "name": "Ellen Ripley",
+  "role": "Head of Product",
+  "department": "Product",
+  "email": "ellen@afeka.ac.il"
+}
+
+### 400 - update 103 with the email of 101
+PUT {{baseUrl}}/api/employees/103
+Content-Type: application/json
+
+{
+  "name": "Ellen Ripley",
+  "role": "Head of Product",
+  "department": "Product",
+  "email": "sarah@afeka.ac.il"
+}
+
+### 404 - update an employee that does not exist
+PUT {{baseUrl}}/api/employees/999
+Content-Type: application/json
+
+{
+  "name": "Ghost",
+  "role": "None",
+  "department": "R&D",
+  "email": "ghost@afeka.ac.il"
+}
+
+### 204 - delete 104
+DELETE {{baseUrl}}/api/employees/104
+
+### 404 - delete 104 again
+DELETE {{baseUrl}}/api/employees/104
+
+### 404 - unknown route
+GET {{baseUrl}}/api/nothing-here

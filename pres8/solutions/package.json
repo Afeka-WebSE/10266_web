@@ -1,0 +1,20 @@
+{
+  "name": "session08-instructor",
+  "version": "1.0.0",
+  "description": "Course 10266 - Session 8: Connecting Express to MySQL",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "demo1": "node --env-file=.env demos/demo1-connection/test-connection.js",
+    "demo2": "node --env-file=.env --watch demos/demo2-sql-injection/server.js",
+    "ex2": "node --env-file=.env --watch ex2-movies-db/server.js",
+    "final": "node --env-file=.env --watch final-employees-db/server.js"
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "mysql2": "^3.24.6"
+  }
+}
