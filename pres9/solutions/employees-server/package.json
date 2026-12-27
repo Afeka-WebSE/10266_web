@@ -1,0 +1,19 @@
+{
+  "name": "session09-employees-server",
+  "version": "1.0.0",
+  "description": "Course 10266 - Session 9: the Employees API (session 8) open to the React app",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "node --env-file=.env --watch server.js",
+    "demo-nocors": "node --env-file=.env --watch demos/no-cors-server.js"
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.3.0",
+    "mysql2": "^3.24.6"
+  }
+}
